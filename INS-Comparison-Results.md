@@ -48,9 +48,9 @@ TwoWheelINS implements this as `GpsCovariance` in `fusion/ins_fusion.cc`. KF-GIN
 fix in its GNSS file and INSLIB in its NED covariance. INSLIB's fusion limits are widened so that every
 fix with ≥ 4 satellites is fused.
 
-The fix status also comes from the satellite count, not the record's `status` field: ≥ 10 = fix,
-7–9 = float, 4–6 = single, < 4 = no solution (dropped). That gives 5.9 % fix, 83.9 % float and 10.3 %
-single. The labels are synthetic, since the receiver is not RTK. INSLIB gets them in `gnss.csv`'s
+The fix status also comes from the satellite count, not the record's `status` field: > 20 = fix,
+11–20 = float, 4–10 = single, < 4 = no solution (dropped). With at most 11 satellites, this record has
+0 % fix, 0.4 % float and 99.6 % single. The labels are synthetic, since the receiver is not RTK. INSLIB gets them in `gnss.csv`'s
 quality and satellite columns, but only its reports read them: the filter output is byte-identical
 with or without them. KF-GINS's GNSS format has no status field, so σ is its only quality input.
 
