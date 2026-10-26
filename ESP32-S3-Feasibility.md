@@ -86,7 +86,8 @@ float32 has 24 significant bits.
 
 ## Recommendation for TwoWheelINS
 
-The C11 port ([AGENTS.md](https://github.com/MapMindAI/TwoWheelINS/blob/main/AGENTS.md) §1) is the path to the ESP32-S3:
+The C11 port ([AGENTS.md](https://github.com/MapMindAI/TwoWheelINS/blob/main/AGENTS.md) §1) is
+the path to the ESP32-S3:
 
 1. **Float precision, local frame**: float state and covariance, positions relative to a local
    origin, double only for the origin.

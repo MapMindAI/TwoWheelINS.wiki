@@ -2,7 +2,8 @@
 
 TwoWheelINS, KF-GINS and INSLIB run on the same MOKUKU record. Pipelines are described in
 [INS pipeline comparison](INS-Pipeline-Comparison); embedded feasibility is in
-[ESP32-S3 feasibility](ESP32-S3-Feasibility). Accuracy runs are from 2026-10-26 (satellite-count GPS σ); compute runs from 2026-10-24.
+[ESP32-S3 feasibility](ESP32-S3-Feasibility). Accuracy runs are from 2026-10-26 (satellite-count
+GPS σ); compute runs from 2026-10-24.
 
 **Bottom line**
 - With GPS available all three track the fixes to within about 1–2 m (median).
