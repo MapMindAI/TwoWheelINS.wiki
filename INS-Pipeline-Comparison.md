@@ -28,8 +28,9 @@ Iterated error-state Kalman filter on manifolds (IKFoM).
 - **Propagation** (every IMU sample): first-order (Euler) integration on the manifold;
   `P = F P Fᵀ + (dt·F_w) Q (dt·F_w)ᵀ` with dense 17×17 matrices. `Q` is a per-sample variance
   (accelerometer 1.0 m/s², gyroscope 0.05 rad/s, bias 1e-2 / 1e-3), not a noise density.
-- **GPS update**: position only, `R = diag(σ_h², σ_h², σ_v²)` with σ_h = 7.5 m / (n − 3) and
-  σ_v = 50 m / (n − 3) for n satellites (`GpsCovariance`), iterated (≤ 4 iterations, stop at
+- **GPS update**: position only, `R = diag(σ_h², σ_h², σ_v²)` by a fix status derived from the
+  satellite count n (`GpsCovariance`): fix (> 20) 0.05 / 0.1 m, float (11–20) 0.5 / 1.0 m, single
+  7.5 / 50 m / (n − 3). Iterated (≤ 4 iterations, stop at
   |dx| < 1e-3). Applied before the next IMU sample, so up to one IMU period (33 ms) of timing error.
   Fixes with < 4 satellites or repeating the previous lat/lon are dropped; no innovation gate,
   no lever arm.

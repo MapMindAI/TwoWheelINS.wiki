@@ -2,7 +2,7 @@
 
 TwoWheelINS, KF-GINS and INSLIB run on the same MOKUKU record. Pipelines are described in
 [INS pipeline comparison](INS-Pipeline-Comparison); embedded feasibility is in
-[ESP32-S3 feasibility](ESP32-S3-Feasibility). Accuracy runs are from 2026-10-26 (satellite-count
+[ESP32-S3 feasibility](ESP32-S3-Feasibility). Accuracy runs are from 2026-10-26 (status-based
 GPS σ); compute runs from 2026-10-24.
 
 **Bottom line**
@@ -39,20 +39,32 @@ There is no ground truth: GPS is the only reference.
 
 All three get the same cleaned IMU samples and the same usable fixes. The lever arm is zero.
 
-GPS σ per fix follows the satellite count n: σ_h = 7.5 m / (n − 3) and σ_v = 50 m / (n − 3). That gives
-7.5 / 50 m at 4 satellites, 1.5 / 10 m at the median of 8, and 0.94 / 6.3 m at 11. The fit above fixes
-the shape. The scale keeps the earlier constant 1.5 / 10 m at 8 satellites, because the receiver
-smooths its output and the absolute error is not observable without ground truth.
+GPS σ per fix comes from a fix status derived from the satellite count n. The record's own `status`
+field is not used.
 
-TwoWheelINS implements this as `GpsCovariance` in `fusion/ins_fusion.cc`. KF-GINS gets the same σ per
-fix in its GNSS file and INSLIB in its NED covariance. INSLIB's fusion limits are widened so that every
-fix with ≥ 4 satellites is fused.
+| Status | Satellites | Fixes here | σ horizontal | σ vertical |
+|---|---|---|---|---|
+| fix | > 20 | 0 | 0.05 m | 0.1 m |
+| float | 11–20 | 3 (0.4 %) | 0.5 m | 1.0 m |
+| single | 4–10 | 747 (99.6 %) | 7.5 m / (n − 3) | 50 m / (n − 3) |
+| none | < 4 | dropped | | |
 
-The fix status also comes from the satellite count, not the record's `status` field: > 20 = fix,
-11–20 = float, 4–10 = single, < 4 = no solution (dropped). With at most 11 satellites, this record has
-0 % fix, 0.4 % float and 99.6 % single. The labels are synthetic, since the receiver is not RTK. INSLIB gets them in `gnss.csv`'s
-quality and satellite columns, but only its reports read them: the filter output is byte-identical
-with or without them. KF-GINS's GNSS format has no status field, so σ is its only quality input.
+- **Fix and float** σ are typical RTK accuracies. The labels are synthetic, since this receiver is not
+  RTK, so they matter once a receiver reports real RTK status.
+- **Single** follows the fit above: 7.5 / 50 m at 4 satellites, 1.5 / 10 m at the median of 8,
+  1.07 / 7.1 m at 10. The fit fixes the shape. The scale keeps the earlier constant 1.5 / 10 m at
+  8 satellites, because the receiver smooths its output and the absolute error is not observable
+  without ground truth.
+
+How each pipeline gets it:
+
+- **TwoWheelINS**: `GpsCovariance` in `fusion/ins_fusion.cc`.
+- **KF-GINS**: the same σ per fix in its GNSS file. Its format has no status field, so σ is its only
+  quality input.
+- **INSLIB**: the same σ per fix in its NED covariance, which is what its filter uses. The status
+  also goes into `gnss.csv`'s quality column (RTKLIB numbering) and the satellite count into its
+  num_sv column, but only INSLIB's reports read those. Its fusion limits are widened so that every
+  fix with ≥ 4 satellites is fused.
 
 | | Input | Initial state | Tuning |
 |---|---|---|---|
@@ -74,8 +86,8 @@ with or without them. KF-GINS's GNSS format has no status field, so σ is its on
 
 | | Horizontal distance to GPS fix, median / p95 / max (m) | Heading − GPS course, median / p95 (deg) |
 |---|---|---|
-| TwoWheelINS | 1.96 / 6.12 / 20.9 | 81.0 / 171.1 |
-| KF-GINS | 0.69 / 2.29 / 5.9 | 50.8 / 77.5 |
+| TwoWheelINS | 1.95 / 6.18 / 20.9 | 80.2 / 171.1 |
+| KF-GINS | 0.69 / 2.29 / 5.9 | 50.0 / 77.5 |
 | INSLIB | 0.76 / 2.94 / 8.3 | 4.6 / 19.4 |
 
 - Distance to GPS shows how closely a filter follows its own input, not accuracy.
@@ -85,7 +97,7 @@ with or without them. KF-GINS's GNSS format has no status field, so σ is its on
 - INSLIB fuses the course directly, so its small heading error is expected.
 - The three trajectories differ from each other by 1.0–1.5 m (median).
 - With the constant σ of 1.5 / 10 m the medians were 2.01 / 0.65 / 0.72 m and the heading medians
-  74.8° / 51.3° / 4.4°. The satellite-count σ barely changes the result on this record, because most
+  74.8° / 51.3° / 4.4°. The status-based σ barely changes the result on this record, because most
   fixes have 7–9 satellites.
 
 ### Trajectory plots (full GPS)
