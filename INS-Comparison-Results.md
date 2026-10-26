@@ -2,12 +2,12 @@
 
 TwoWheelINS, KF-GINS and INSLIB run on the same MOKUKU record. Pipelines are described in
 [INS pipeline comparison](INS-Pipeline-Comparison); embedded feasibility is in
-[ESP32-S3 feasibility](ESP32-S3-Feasibility). Runs are from 2026-10-23/24.
+[ESP32-S3 feasibility](ESP32-S3-Feasibility). Accuracy runs are from 2026-10-26 (satellite-count GPS σ); compute runs from 2026-10-24.
 
 **Bottom line**
 - With GPS available all three track the fixes to within about 1–2 m (median).
-- In 10 s GPS outages INSLIB drifts least, but extrapolating the last GPS velocity (no IMU) beats
-  all three. On this record the IMU does not yet help dead reckoning.
+- In 10 s GPS outages INSLIB drifts least (median 14 m after 10 s), but extrapolating the last GPS
+  velocity (no IMU) beats all three. On this record the IMU does not yet help dead reckoning.
 - INSLIB and TwoWheelINS cost about the same host CPU per step. KF-GINS costs 2–3×.
 
 ## Data
@@ -17,8 +17,16 @@ TwoWheelINS, KF-GINS and INSLIB run on the same MOKUKU record. Pipelines are des
 - IMU at 28.8 Hz (25–30 Hz jitter, 236 ms max gap), 22325 samples, 612 removed as corrupt by
   `RemoveCorruptImuSamples`.
 - GPS at 1 Hz with 803 fixes, 750 usable (≥ 4 satellites, not repeated).
-- Accuracy is about 1.5 m horizontal and about 10 m vertical. The record carries ground speed but no
-  GPS course or velocity.
+- Satellite counts are mostly 6–9. The record carries ground speed but no GPS course or velocity.
+- The `status` field does not change the scatter (status 0: 0.33 m, status 1: 0.35 m), so it is not
+  used.
+- Each fix's scatter around a quadratic fit through its ±4 neighbours shrinks with the satellite
+  count n, roughly as 1/(n − 3):
+
+  | Satellites | 5 | 6 | 7 | 8 | 9 | 10 |
+  |---|---|---|---|---|---|---|
+  | Fixes | 11 | 58 | 213 | 258 | 149 | 41 |
+  | Horizontal scatter σ (m, per axis) | 0.73 | 0.42 | 0.38 | 0.31 | 0.23 | 0.33 |
 
 IMU noise measured on the record is 3.1°/s gyroscope and 1.4 m/s² accelerometer per sample. That is
 vibration, about 3.5× and 1.6× INSLIB's defaults. The run was not static at the start (gyroscope
@@ -28,8 +36,16 @@ There is no ground truth: GPS is the only reference.
 
 ## Setup
 
-All three get the same cleaned IMU samples and the same usable fixes. GPS σ is 1.5 m horizontal and
-10 m vertical. The lever arm is zero.
+All three get the same cleaned IMU samples and the same usable fixes. The lever arm is zero.
+
+GPS σ per fix follows the satellite count n: σ_h = 7.5 m / (n − 3) and σ_v = 50 m / (n − 3). That gives
+7.5 / 50 m at 4 satellites, 1.5 / 10 m at the median of 8, and 0.94 / 6.3 m at 11. The fit above fixes
+the shape. The scale keeps the earlier constant 1.5 / 10 m at 8 satellites, because the receiver
+smooths its output and the absolute error is not observable without ground truth.
+
+TwoWheelINS implements this as `GpsCovariance` in `fusion/ins_fusion.cc`. KF-GINS gets the same σ per
+fix in its GNSS file and INSLIB in its NED covariance. INSLIB's fusion limits are widened so that every
+fix with ≥ 4 satellites is fused.
 
 | | Input | Initial state | Tuning |
 |---|---|---|---|
@@ -51,16 +67,45 @@ All three get the same cleaned IMU samples and the same usable fixes. GPS σ is 
 
 | | Horizontal distance to GPS fix, median / p95 / max (m) | Heading − GPS course, median / p95 (deg) |
 |---|---|---|
-| TwoWheelINS | 2.01 / 5.43 / 16.3 | 74.8 / 167.9 |
-| KF-GINS | 0.65 / 1.96 / 3.9 | 51.3 / 76.5 |
-| INSLIB | 0.72 / 2.37 / 6.3 | 4.4 / 20.0 |
+| TwoWheelINS | 1.96 / 6.12 / 20.9 | 81.0 / 171.1 |
+| KF-GINS | 0.69 / 2.29 / 5.9 | 50.8 / 77.5 |
+| INSLIB | 0.76 / 2.94 / 8.3 | 4.6 / 19.4 |
 
 - Distance to GPS shows how closely a filter follows its own input, not accuracy.
 - Heading − course is measured only at fixes faster than 3 m/s. A two-wheeler's heading equals its
   course up to side slip.
 - TwoWheelINS's heading drifts through a full 360° over the run.
 - INSLIB fuses the course directly, so its small heading error is expected.
-- The three trajectories differ from each other by 1.0–1.4 m (median).
+- The three trajectories differ from each other by 1.0–1.5 m (median).
+- With the constant σ of 1.5 / 10 m the medians were 2.01 / 0.65 / 0.72 m and the heading medians
+  74.8° / 51.3° / 4.4°. The satellite-count σ barely changes the result on this record, because most
+  fixes have 7–9 satellites.
+
+### Trajectory plots (full GPS)
+
+All attitudes are the vehicle FRD frame in NED. TwoWheelINS's IMU attitude is turned into the vehicle
+frame with the same mount that KF-GINS and INSLIB use, so the three are directly comparable.
+
+![Vehicle attitude: roll, pitch, yaw](images/ins_rotation_full.png)
+
+- **Roll and pitch** agree within a few degrees for all three. Their common offsets come from the
+  shared mount estimate.
+- **Yaw**:
+  - INSLIB follows the GPS course after it starts aiding yaw at about 570 s.
+  - KF-GINS holds a steady offset that grows to about 60° by the end.
+  - TwoWheelINS drifts through a full turn.
+
+![Translation: track and offset from each GPS fix](images/ins_translation_full.png)
+
+- On the map scale the three tracks lie on the GPS fixes.
+- The offsets from each fix show that TwoWheelINS deviates most: up to 8 m east and 20 m north at
+  about 1030 s.
+
+![Height](images/ins_height_full.png)
+
+- All three follow the GPS altitude. Its σ is 6–7× the horizontal σ.
+- TwoWheelINS and KF-GINS overshoot on the climb near 660 s and around 1035 s.
+- INSLIB is smoother and lags.
 
 ### 10 s GPS outages
 
@@ -69,19 +114,19 @@ horizontal distance to the removed fixes, after the full 10 s.
 
 | Outage start (s) | Speed (m/s) | TwoWheelINS | KF-GINS | INSLIB | Constant velocity (no IMU) |
 |---|---|---|---|---|---|
-| 560 | 0.3 | 8.8 | 11.4 | 9.4 | 1.6 |
-| 620 | 5.1 | 16.0 | 16.2 | 13.7 | 33.2 |
-| 680 | 1.0 | 19.6 | 12.7 | 13.9 | 2.0 |
-| 740 | 4.4 | 27.8 | 10.6 | 8.2 | 8.4 |
-| 800 | 5.0 | 2.9 | 9.4 | 6.9 | 4.7 |
-| 860 | 5.8 | 21.9 | 30.5 | 7.2 | 5.3 |
-| 920 | 4.0 | 93.2 | 99.2 | 100.4 | 17.2 |
-| 980 | 5.0 | 82.7 | 73.7 | 19.6 | 0.9 |
-| 1040 | 4.2 | 50.0 | 75.7 | 36.1 | 6.3 |
-| 1100 | 4.9 | 98.5 | 83.4 | 56.0 | 9.3 |
-| 1160 | 1.4 | 44.1 | 3.9 | 5.8 | 11.1 |
-| **median** | | 27.8 | 16.2 | 13.7 | **6.3** |
-| **mean** | | 42.3 | 38.8 | 25.2 | **9.1** |
+| 560 | 0.3 | 8.4 | 11.2 | 9.5 | 1.6 |
+| 620 | 5.1 | 11.8 | 17.4 | 14.3 | 33.2 |
+| 680 | 1.0 | 20.9 | 14.5 | 14.3 | 2.0 |
+| 740 | 4.4 | 24.3 | 10.6 | 8.4 | 8.4 |
+| 800 | 5.0 | 4.0 | 9.8 | 7.6 | 4.7 |
+| 860 | 5.8 | 16.1 | 31.7 | 5.2 | 5.3 |
+| 920 | 4.0 | 107.6 | 99.8 | 100.2 | 17.2 |
+| 980 | 5.0 | 81.6 | 77.8 | 15.6 | 0.9 |
+| 1040 | 4.2 | 74.4 | 73.2 | 30.4 | 6.3 |
+| 1100 | 4.9 | 93.7 | 81.9 | 56.9 | 9.3 |
+| 1160 | 1.4 | 43.2 | 4.0 | 4.0 | 11.1 |
+| **median** | | 24.3 | 17.4 | 14.3 | **6.3** |
+| **mean** | | 44.2 | 39.3 | 24.2 | **9.1** |
 
 "Constant velocity" extrapolates the last two fixes before the outage.
 
@@ -106,6 +151,8 @@ jitter, the 2.7 % corrupt samples, and accelerometer scale (|f| ≈ 9.4–9.7 m/
   is CMake Release (`-O3`).
 - **Method**: harnesses load the data into memory first, then time each filter call. A step is one
   IMU sample plus any GNSS update applied with it. Best of 5 passes.
+- **GPS σ**: compute was measured with the earlier constant σ. Per-fix σ changes only the values in
+  R, not the work per step.
 
 ### Per-step time
 
