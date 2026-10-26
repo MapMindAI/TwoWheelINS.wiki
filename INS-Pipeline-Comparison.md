@@ -31,7 +31,7 @@ KF-GINS (GPL-3.0) and INSLIB (AGPL-3.0) are copyleft, so neither is vendored or 
 - **Outliers.** TwoWheelINS gates only the altitude. KF-GINS has none. INSLIB downweights every
   channel by a χ² test and grades GNSS quality with start/stop hysteresis.
 - **Cost.** KF-GINS heap-allocates dense 21×21 matrices every step. INSLIB and current TwoWheelINS
-  have no heap in the per-sample path; INSLIB also predicts the covariance at only 20 Hz.
+  have no heap in the per-sample path and predict the covariance at only 20 Hz.
 
 ## Side by side
 
@@ -43,7 +43,7 @@ KF-GINS (GPL-3.0) and INSLIB (AGPL-3.0) are copyleft, so neither is vendored or 
 | IMU mount | not needed | not needed | caller rotates to FRD | config or caller |
 | Initialization | leveling + 12 yaw hypotheses | leveling + 12 yaw hypotheses | external, all states | auto: leveling + GNSS gate, yaw from course |
 | Mechanization | Euler attitude, trapezoidal position | Euler on manifold | two-sample coning/sculling | single sample + 2nd-order terms |
-| Covariance propagation | U-D, every sample | dense, every sample | dense, every sample | U-D, ≤ 20 Hz |
+| Covariance propagation | U-D, ≤ 20 Hz | dense, every sample | dense, every sample | U-D, ≤ 20 Hz |
 | Measurements | GPS position, wheel ZUPT, opt. vertical velocity | GPS position, wheel ZUPT, vertical velocity | GNSS position | GNSS pos + vel, course yaw, NHC, ZUPT/ZARU, + optional sensors |
 | Measurement timing | at the last IMU sample | at the last IMU sample | interpolated to fix time | delay-compensated history |
 | Outlier handling | altitude χ² drop | altitude χ² inflate | none | χ² downweighting, all channels |
