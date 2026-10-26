@@ -7,5 +7,6 @@
   - [KF-GINS](INS-Pipeline-KF-GINS)
   - [INSLIB](INS-Pipeline-INSLIB)
     - [INSLIB options](INSLIB-Options)
+    - [INSLIB auto-initialization](INSLIB-Auto-Initialization)
 - [Comparison results](INS-Comparison-Results)
 - [ESP32-S3 feasibility](ESP32-S3-Feasibility)

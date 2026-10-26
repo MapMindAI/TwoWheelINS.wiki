@@ -14,7 +14,7 @@ alongside.
 - **Frames**: local NED relative to an origin (float), absolute latitude/longitude/height kept in
   double. Body = FRD; the caller supplies the mount (`imu.mount_rpy_deg`) or pre-rotated data.
 - **State** (15 error): position, velocity, attitude error (psi), accelerometer bias, gyroscope bias.
-- **Initialization**
+- **Initialization** (details: [INSLIB auto-initialization](INSLIB-Auto-Initialization))
   1. IMU samples are buffered until a GNSS fix passes the entry gate for a 5 s dwell. The default
      gate is σ ≤ 2 m horizontal / 3 m vertical position and ≤ 0.25 / 0.30 m/s velocity.
   2. Roll/pitch come from the median specific force, or from the ARS.

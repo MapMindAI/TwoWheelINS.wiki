@@ -77,6 +77,8 @@ The IMU mount rotation is not in `ins.h`; the replay tool's `imu.mount_rpy_deg` 
 | `gnss_init_dwell_disable` | off | start on the first fix |
 | `att_hint` (measurements) | – | roll/pitch/yaw/gyro bias seed from an AHRS |
 
+The full start and restart sequence is in [INSLIB auto-initialization](INSLIB-Auto-Initialization).
+
 ## 6. Solution lifecycle (enter, coast, leave, recover)
 
 Three GNSS threshold sets act on the reported σ; 2 and 3 are a hysteresis so a marginal receiver
