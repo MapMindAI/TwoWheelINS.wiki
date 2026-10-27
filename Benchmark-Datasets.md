@@ -17,8 +17,8 @@ front camera IMU, so all five are indoor walks in the same office.
 | File | Contents |
 |---|---|
 | `imu.txt` | `t_s ax ay az gx gy gz` (m/s², rad/s) from `/camera/camera/imu` at 400 Hz, timestamped with the header stamps. The frame is `camera_camera_imu_optical`, whose axes are the same as `camera_camera_left`. |
-| `gps.txt` | `t_s x y z` (m): IMU position at 1 Hz, linearly interpolated from `gt.txt`, in the ground-truth world frame (z up). It has no noise, because the benchmark run adds noise. Samples whose neighbouring ground-truth poses are more than 2 s apart are skipped. |
-| `gt.txt` | `base_poses.txt` of the map: TUM `t_s tx ty tz qx qy qz qw`, world from `camera_camera_left`. The header line has the `camera_camera_imu → camera_camera_left` offset from `/tf_static` (about 5 cm, no rotation). |
+| `gps.txt` | `t_s x y z` (m): the `gt.txt` position at 1 Hz, linearly interpolated, in the ground-truth world frame (z up). It has no noise, because the benchmark run adds noise. Samples whose neighbouring ground-truth poses are more than 2 s apart are skipped. |
+| `gt.txt` | TUM `t_s x y z qx qy qz qw`: world from `camera_camera_imu`, the IMU pose in the axes of `imu.txt`. It is the map's `base_poses.txt` (world from `camera_camera_left`) moved 4.8 cm by the `camera_camera_imu → camera_camera_left` offset from `/tf_static`; the rotation is identity, and the header keeps the offset. |
 
 Checks on all five sets:
 - Rotating the IMU's resting gravity into the world frame gives (0, 0, 9.8) ±0.1 m/s².
@@ -35,8 +35,8 @@ Checks on all five sets:
 ## Maps
 
 Top-down view of each map's `point_cloud.ply`, with points above the trajectory plus 1 m (the
-ceiling) removed. The ground truth is red, the start green and the end blue. The black bar is 5 m. 133205 and 133749 have
-small zigzags in the ground truth, so treat it as noisy at the decimetre level there.
+ceiling) removed. The ground truth is red, the start green and the end blue. The black bar is 5 m.
+133205 and 133749 have small zigzags in the ground truth, so treat it as noisy at the decimetre level there.
 
 ### indoor-office_20260811_133205
 
