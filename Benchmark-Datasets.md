@@ -17,18 +17,18 @@ Walking recordings with ground truth, built by `benchmark/make_datasets.py` into
 
 | Dataset | Source, ground truth | IMU | IMU length | IMU gaps > 0.5 s | Ground truth | Path | Median speed | Largest ground-truth gap | GPS fixes | Height range |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [indoor-office_20260811_133205](#indoor-office_20260811_133205) | lens, CoreMap | front camera | 304 s | 74 | 300 s | 152 m | 0.5 m/s | 12.3 s | 249 | 0.2 m |
-| [indoor-office_20260811_133749](#indoor-office_20260811_133749) | lens, CoreMap | front camera | 272 s | 70 | 263 s | 161 m | 0.9 m/s | 19.7 s | 214 | 0.2 m |
-| [indoor-office_20260811_134658](#indoor-office_20260811_134658) | lens, CoreMap | front camera | 132 s | 32 | 121 s | 110 m | 1.0 m/s | 6.6 s | 115 | 0.5 m |
-| [dbot_20261023T042109Z](#dbot_20261023t042109z) | scene0, CoreMap | back camera | 183 s | 0 | 179 s | 103 m | 0.6 m/s | 2.3 s | 177 | 0.2 m |
-| [dbot_20261023T043217Z](#dbot_20261023t043217z) | scene0, CoreMap | back camera | 125 s | 0 | 124 s | 71 m | 0.6 m/s | 2.3 s | 122 | 0.2 m |
-| [garden_cloudy_20260715_124158_strong_light](#garden_cloudy_20260715_124158_strong_light) | unilidar, lidar SLAM | unilidar | 188 s | 0 | 186 s | 274 m | 1.5 m/s | – | 187 | 1.5 m |
-| [garden_day_20260716_080819](#garden_day_20260716_080819) | unilidar, lidar SLAM | unilidar | 239 s | 0 | 238 s | 291 m | 1.2 m/s | – | 238 | 1.9 m |
-| [grass_cloudy_20260715_124004_strong_light](#grass_cloudy_20260715_124004_strong_light) | unilidar, lidar SLAM | unilidar | 88 s | 0 | 86 s | 119 m | 1.4 m/s | – | 86 | 1.1 m |
-| [playground_cloudy_20260715_124806_strong_light](#playground_cloudy_20260715_124806_strong_light) | unilidar, lidar SLAM | unilidar | 111 s | 0 | 110 s | 141 m | 1.4 m/s | – | 110 | 0.6 m |
-| [playground_day_20260701_031131_A](#playground_day_20260701_031131_a) | unilidar, lidar SLAM | unilidar | 153 s | 0 | 151 s | 176 m | 1.2 m/s | – | 151 | 0.4 m |
-| [playground_day_20260702_072203_color](#playground_day_20260702_072203_color) | unilidar, lidar SLAM | unilidar | 197 s | 0 | 196 s | 229 m | 1.2 m/s | – | 196 | 1.4 m |
-| [sideroad_day_20260701_032435](#sideroad_day_20260701_032435) | unilidar, lidar SLAM | unilidar | 114 s | 0 | 113 s | 137 m | 1.2 m/s | – | 113 | 0.6 m |
+| [indoor-office_20260811_133205](#indoor-office) | lens, CoreMap | front camera | 304 s | 74 | 300 s | 152 m | 0.5 m/s | 12.3 s | 249 | 0.2 m |
+| [indoor-office_20260811_133749](#indoor-office) | lens, CoreMap | front camera | 272 s | 70 | 263 s | 161 m | 0.9 m/s | 19.7 s | 214 | 0.2 m |
+| [indoor-office_20260811_134658](#indoor-office) | lens, CoreMap | front camera | 132 s | 32 | 121 s | 110 m | 1.0 m/s | 6.6 s | 115 | 0.5 m |
+| [dbot_20261023T042109Z](#dbot) | scene0, CoreMap | back camera | 183 s | 0 | 179 s | 103 m | 0.6 m/s | 2.3 s | 177 | 0.2 m |
+| [dbot_20261023T043217Z](#dbot) | scene0, CoreMap | back camera | 125 s | 0 | 124 s | 71 m | 0.6 m/s | 2.3 s | 122 | 0.2 m |
+| [garden_cloudy_20260715_124158_strong_light](#garden) | unilidar, lidar SLAM | unilidar | 188 s | 0 | 186 s | 274 m | 1.5 m/s | – | 187 | 1.5 m |
+| [garden_day_20260716_080819](#garden) | unilidar, lidar SLAM | unilidar | 239 s | 0 | 238 s | 291 m | 1.2 m/s | – | 238 | 1.9 m |
+| [grass_cloudy_20260715_124004_strong_light](#grass) | unilidar, lidar SLAM | unilidar | 88 s | 0 | 86 s | 119 m | 1.4 m/s | – | 86 | 1.1 m |
+| [playground_cloudy_20260715_124806_strong_light](#playground) | unilidar, lidar SLAM | unilidar | 111 s | 0 | 110 s | 141 m | 1.4 m/s | – | 110 | 0.6 m |
+| [playground_day_20260701_031131_A](#playground) | unilidar, lidar SLAM | unilidar | 153 s | 0 | 151 s | 176 m | 1.2 m/s | – | 151 | 0.4 m |
+| [playground_day_20260702_072203_color](#playground) | unilidar, lidar SLAM | unilidar | 197 s | 0 | 196 s | 229 m | 1.2 m/s | – | 196 | 1.4 m |
+| [sideroad_day_20260701_032435](#sideroad) | unilidar, lidar SLAM | unilidar | 114 s | 0 | 113 s | 137 m | 1.2 m/s | – | 113 | 0.6 m |
 
 ## Files
 
@@ -62,55 +62,46 @@ The script checks every dataset against its ground truth:
 
 ## Maps
 
-Top-down view of each map point cloud (CoreMap `point_cloud.ply` in colour, unilidar
-`unilidar_map.ply` shaded by height), with points above the trajectory plus 1 m removed. The
-ground truth is red, the start green and the end blue. The black bar is 5 m. Lens 133205 and
-133749 have small zigzags in the ground truth; treat it as noisy at the decimetre level there.
+One image per group of datasets (the name up to the first underscore), with one panel per dataset
+from left to right. Each panel is a top-down view of that dataset's own map point cloud (CoreMap
+`point_cloud.ply` in colour, unilidar `unilidar_map.ply` shaded by height) within 5 m of the
+trajectory, with points above the trajectory plus 1 m removed. Every dataset has its own map frame,
+so the panels of a group share a scale but are not aligned. The ground truth is red, the start green
+and the end blue; the black bar is 10 m. Lens 133205 and 133749 have small zigzags in the ground
+truth; treat it as noisy at the decimetre level there.
 
-### indoor-office_20260811_133205
+### indoor-office
 
-![indoor-office_20260811_133205](images/datasets/indoor-office_20260811_133205.png)
+lens, indoor office, 7.3 cm/pixel. Left to right: `indoor-office_20260811_133205`, `indoor-office_20260811_133749`, `indoor-office_20260811_134658`.
 
-### indoor-office_20260811_133749
+![indoor-office](images/datasets/indoor-office.png)
 
-![indoor-office_20260811_133749](images/datasets/indoor-office_20260811_133749.png)
+### dbot
 
-### indoor-office_20260811_134658
+scene0 outdoor, daytime, 6.1 cm/pixel. Left to right: `dbot_20261023T042109Z`, `dbot_20261023T043217Z`.
 
-![indoor-office_20260811_134658](images/datasets/indoor-office_20260811_134658.png)
+![dbot](images/datasets/dbot.png)
 
-### dbot_20261023T042109Z
+### garden
 
-![dbot_20261023T042109Z](images/datasets/dbot_20261023T042109Z.png)
+unilidar, 9.5 cm/pixel. Left to right: `garden_cloudy_20260715_124158_strong_light`, `garden_day_20260716_080819`.
 
-### dbot_20261023T043217Z
+![garden](images/datasets/garden.png)
 
-![dbot_20261023T043217Z](images/datasets/dbot_20261023T043217Z.png)
+### grass
 
-### garden_cloudy_20260715_124158_strong_light
+unilidar, 6.9 cm/pixel. Left to right: `grass_cloudy_20260715_124004_strong_light`.
 
-![garden_cloudy_20260715_124158_strong_light](images/datasets/garden_cloudy_20260715_124158_strong_light.png)
+![grass](images/datasets/grass.png)
 
-### garden_day_20260716_080819
+### playground
 
-![garden_day_20260716_080819](images/datasets/garden_day_20260716_080819.png)
+unilidar, 7.0 cm/pixel. Left to right: `playground_cloudy_20260715_124806_strong_light`, `playground_day_20260701_031131_A`, `playground_day_20260702_072203_color`.
 
-### grass_cloudy_20260715_124004_strong_light
+![playground](images/datasets/playground.png)
 
-![grass_cloudy_20260715_124004_strong_light](images/datasets/grass_cloudy_20260715_124004_strong_light.png)
+### sideroad
 
-### playground_cloudy_20260715_124806_strong_light
+unilidar, 5.1 cm/pixel. Left to right: `sideroad_day_20260701_032435`.
 
-![playground_cloudy_20260715_124806_strong_light](images/datasets/playground_cloudy_20260715_124806_strong_light.png)
-
-### playground_day_20260701_031131_A
-
-![playground_day_20260701_031131_A](images/datasets/playground_day_20260701_031131_A.png)
-
-### playground_day_20260702_072203_color
-
-![playground_day_20260702_072203_color](images/datasets/playground_day_20260702_072203_color.png)
-
-### sideroad_day_20260701_032435
-
-![sideroad_day_20260701_032435](images/datasets/sideroad_day_20260701_032435.png)
+![sideroad](images/datasets/sideroad.png)
