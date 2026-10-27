@@ -72,36 +72,36 @@ truth; treat it as noisy at the decimetre level there.
 
 ### indoor-office
 
-lens, indoor office, 7.3 cm/pixel. Left to right: `indoor-office_20260811_133205`, `indoor-office_20260811_133749`, `indoor-office_20260811_134658`.
+lens, indoor office, 11.4 cm/pixel. Left to right: `indoor-office_20260811_133205`, `indoor-office_20260811_133749`, `indoor-office_20260811_134658`.
 
-![indoor-office](images/datasets/indoor-office.png)
+![indoor-office](images/datasets/indoor-office.jpg)
 
 ### dbot
 
-scene0 outdoor, daytime, 6.1 cm/pixel. Left to right: `dbot_20261023T042109Z`, `dbot_20261023T043217Z`.
+scene0 outdoor, daytime, 9.5 cm/pixel. Left to right: `dbot_20261023T042109Z`, `dbot_20261023T043217Z`.
 
-![dbot](images/datasets/dbot.png)
+![dbot](images/datasets/dbot.jpg)
 
 ### garden
 
-unilidar, 9.5 cm/pixel. Left to right: `garden_cloudy_20260715_124158_strong_light`, `garden_day_20260716_080819`.
+unilidar, 14.8 cm/pixel. Left to right: `garden_cloudy_20260715_124158_strong_light`, `garden_day_20260716_080819`.
 
-![garden](images/datasets/garden.png)
+![garden](images/datasets/garden.jpg)
 
 ### grass
 
-unilidar, 6.9 cm/pixel. Left to right: `grass_cloudy_20260715_124004_strong_light`.
+unilidar, 10.7 cm/pixel. Left to right: `grass_cloudy_20260715_124004_strong_light`.
 
-![grass](images/datasets/grass.png)
+![grass](images/datasets/grass.jpg)
 
 ### playground
 
-unilidar, 7.0 cm/pixel. Left to right: `playground_cloudy_20260715_124806_strong_light`, `playground_day_20260701_031131_A`, `playground_day_20260702_072203_color`.
+unilidar, 10.9 cm/pixel. Left to right: `playground_cloudy_20260715_124806_strong_light`, `playground_day_20260701_031131_A`, `playground_day_20260702_072203_color`.
 
-![playground](images/datasets/playground.png)
+![playground](images/datasets/playground.jpg)
 
 ### sideroad
 
-unilidar, 5.1 cm/pixel. Left to right: `sideroad_day_20260701_032435`.
+unilidar, 7.9 cm/pixel. Left to right: `sideroad_day_20260701_032435`.
 
-![sideroad](images/datasets/sideroad.png)
+![sideroad](images/datasets/sideroad.jpg)
