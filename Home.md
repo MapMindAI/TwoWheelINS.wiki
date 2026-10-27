@@ -13,7 +13,7 @@ repo `README.md`.
     TwoWheelINS could use, and its [auto-initialization](INSLIB-Auto-Initialization).
 - [INS comparison results](INS-Comparison-Results): accuracy on `mobili_2`, time, operation counts
   and memory on one core.
-- [Benchmark datasets](Benchmark-Datasets): 20 walking recordings with ground truth (CoreMap and lidar SLAM), their files and
+- [Benchmark datasets](Benchmark-Datasets): 12 walking recordings with ground truth (CoreMap and lidar SLAM), their files and
   maps.
 - [ESP32-S3 feasibility](ESP32-S3-Feasibility): whether each filter runs in real time on an
   ESP32-S3, and what the C11 port needs.
