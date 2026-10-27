@@ -9,4 +9,5 @@
     - [INSLIB options](INSLIB-Options)
     - [INSLIB auto-initialization](INSLIB-Auto-Initialization)
 - [Comparison results](INS-Comparison-Results)
+- [Benchmark datasets](Benchmark-Datasets)
 - [ESP32-S3 feasibility](ESP32-S3-Feasibility)
