@@ -78,6 +78,29 @@ GPS altitude is shifted to match the barometer at the first fix; colour is the s
 
 GPS error does not improve with more satellites: the median |GPS − barometer| is 3.5 m with 13–15 satellites and 3.1 m with 18–19.
 
+### Local accuracy: flat stages
+
+The stairs have four flat landings (L1–L4) between the ground (G) and the top. A stage is a stretch where the vertical speed (1 s mean) stays below 0.12 m/s for at least 1.5 s; the accelerometer shows walking on every landing, not standing. This finds 20 stages over the four passes. The bottom turnaround after down 1 has no flat stage (it reads +0.18 m).
+
+![barometer_outdoor-stairs-gps stages](images/barometer/barometer_outdoor-stairs-gps_stages.png)
+
+| Stage | up 1 | down 1 | up 2 | down 2 | Spread | Spread, drift removed |
+|---|---:|---:|---:|---:|---:|---:|
+| G | +0.02 m | | | −0.33 m | 0.35 m | 0.33 m |
+| L1 | +2.54 m | +2.60 m | +2.25 m | +2.03 m | 0.57 m | 0.30 m |
+| L2 | +5.06 m | +5.20 m | +4.86 m | +4.50 m | 0.69 m | 0.34 m |
+| L3 | +7.25 m | +7.37 m | +7.01 m | +6.85 m | 0.52 m | 0.25 m |
+| L4 | +9.83 m | +9.83 m | +9.34 m | +8.96 m | 0.87 m | 0.51 m |
+| top | +12.54 m | | +12.31 m | | 0.23 m | 0.12 m |
+
+![barometer_outdoor-stairs-gps stage comparison](images/barometer/barometer_outdoor-stairs-gps_stage_compare.png)
+
+- **Within a minute the landings agree to 0.15 m.** Up 1 and down 1 read each landing within 0.14 m; L4 reads 9.83 m both times.
+- **The second round reads lower.** Up 2 is 0.2–0.5 m below up 1 and down 2 is 0.4–0.9 m below. A linear drift of −0.16 m/min, fitted together with one height per stage, explains most of it; the remaining deviation from each stage mean is 0.14 m RMS, worst 0.32 m (L4, down 2).
+- **The drift is not weather or temperature.** −0.16 m/min is pressure rising 1.8 Pa/min, about ten times a typical weather change, and the sensor temperature stays at 31.1–31.4 °C. Wind on the outdoor stairs is a candidate; L4 drops more than the other landings in round 2, so the drift is not a pure function of time.
+- **Flight heights repeat to about ±0.15 m**: L1–L2 2.47–2.60 m and L2–L3 2.16–2.35 m (the shortest flight in every pass). L3–L4 shrinks steadily from 2.58 to 2.11 m.
+- GPS cannot confirm that each pass crossed a landing at the same spot: its horizontal position at the landings wanders over more than 15 m.
+
 ## Height quality
 
 | Property | Measured | From |
@@ -88,6 +111,7 @@ GPS error does not improve with more satellites: the median |GPS − barometer| 
 | Loop closure | G → G: 0.24 m over 80 s and 130 m by elevator; 0.08 m over 280 s, 65 m up by elevator and 66 m down by stairs | `barometer_elevator-17f`, `barometer_stairs-elevator-17f` |
 | Loop closure outdoors | −0.41 m after 267 s (GPS: +13.1 m) | `barometer_outdoor-stairs-gps` |
 | Repeated outdoor climb | 12.56 vs 12.32 m | `barometer_outdoor-stairs-gps` |
+| Same landing, four passes | within 0.14 m over 1 min; 0.14 m RMS over 4.5 min after removing a −0.16 m/min drift (0.25 m RMS with it) | `barometer_outdoor-stairs-gps` |
 | Floor spacing | 65.5 m / 16 floors = 4.1 m; 25.5 m / 6 floors = 4.25 m | |
 | Vertical speed | elevator 2.1–2.2 m/s, indoor stairs 0.29 m/s, outdoor stairs 0.17–0.25 m/s | |
 
@@ -98,7 +122,7 @@ GPS error does not improve with more satellites: the median |GPS − barometer| 
 **Limits:**
 
 - Absolute heights are not checked: no surveyed floor heights. The scale depends on the air temperature in the equation; the sensor temperature (28–31 °C) stands in for it, and a 3 K error scales heights by 1 %.
-- Weather changes pressure by about 1 hPa (≈ 8 m) over hours; these walks last at most 7 minutes. Long recordings need the drift estimated, e.g. against GPS altitude over a long window.
+- Weather changes pressure by about 1 hPa (≈ 8 m) over hours; these walks last at most 7 minutes. Outdoors, the reading still drifted −0.16 m/min (see [Local accuracy](#local-accuracy-flat-stages)), so a fusion should estimate a slowly varying barometer height bias, e.g. against GPS altitude over a long window.
 - No test yet in wind, in vehicles, or with the recorder in a pocket, where air flow and enclosure pressure can bias the reading.
 
 Figures: `tools/barometer_height.py` reads the records; the annotated figures above are drawn from the same height with the phases marked by hand.
