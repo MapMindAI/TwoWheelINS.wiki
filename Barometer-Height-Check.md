@@ -1,8 +1,21 @@
 # Barometer height check
 
-Can the barometer in the long IMU records (type `04`, [binary record format](https://github.com/MapMindAI/TwoWheelINS/blob/main/doc/binary_record_format.md)) measure height changes? Three walks over known floors answer this: two indoors (elevator and stairs in a 17-floor building) and one outdoors (stairs, with GPS).
+Can the barometer of the [WT901BC](https://wit-motion.yuque.com/wumwnr/docs/ge9s4f) IMU in the long IMU records (type `04`, [binary record format](https://github.com/MapMindAI/TwoWheelINS/blob/main/doc/binary_record_format.md)) measure height changes? Three walks over known floors ([benchmark datasets](Benchmark-Datasets#barometer-records) `benchmark/datasets/<name>/record.bin`) answer this: two indoors (elevator and stairs in a 17-floor building) and one outdoors (stairs, with GPS).
 
 **Result:** yes. The same floor reads the same height to within ±0.15 m across visits and records, a full trip from the ground floor to 17F and back closes to within 0.25 m, and outdoors the barometer closes the loop to within 0.4 m while GPS altitude drifts 12.5 m.
+
+## Sensor
+
+The recorder logs a WitMotion [WT901BC](https://wit-motion.yuque.com/wumwnr/docs/ge9s4f) (TTL/232): accelerometer, gyroscope, magnetometer and barometer in one module, read over UART. Datasheet values, with the barometer converted to height at 1 Pa ≈ 8.8 cm (101 kPa, 30 °C):
+
+| Sensor | Range | Resolution | Noise | Other |
+|---|---|---|---|---|
+| Accelerometer | ±16 g | 0.0005 g/LSB | 0.75–1 mg RMS (100 Hz bandwidth) | bias ±20–40 mg; 1 kHz sampling |
+| Gyroscope | ±2000 °/s | 0.061 °/s/LSB | 0.028–0.07 °/s RMS (100 Hz bandwidth) | bias ±0.5–1 °/s; 1 kHz sampling |
+| Magnetometer | ±2 G | 0.0667 mG/LSB | | |
+| Barometer | 300–1100 hPa | | 0.5 Pa RMS ≈ 4 cm (standard mode) | relative accuracy ±0.06 hPa ≈ ±0.5 m |
+
+Output rate is 0.2–200 Hz (default 10 Hz); these records run at 50 Hz. The records hold pressure in whole pascals, so 1 Pa (8.8 cm) quantization adds to the 0.5 Pa noise.
 
 ## Method
 
@@ -13,13 +26,13 @@ Can the barometer in the long IMU records (type `04`, [binary record format](htt
 
 | Record | Length | Collection |
 |---|---:|---|
-| `mobili_2` | 146 s | Elevator: 17F → G → 17F → G |
-| `mobili_3` | 423 s | Stairs G → 7F, elevator 7F → G, elevator G → 17F, stairs 17F → G |
-| `mobili_4` | 267 s | Outdoor stairs, up and down twice; GPS at 1 Hz |
+| [`barometer_elevator-17f`](https://github.com/MapMindAI/TwoWheelINS/tree/main/benchmark/datasets/barometer_elevator-17f) | 146 s | Elevator: 17F → G → 17F → G |
+| [`barometer_stairs-elevator-17f`](https://github.com/MapMindAI/TwoWheelINS/tree/main/benchmark/datasets/barometer_stairs-elevator-17f) | 423 s | Stairs G → 7F, elevator 7F → G, elevator G → 17F, stairs 17F → G |
+| [`barometer_outdoor-stairs-gps`](https://github.com/MapMindAI/TwoWheelINS/tree/main/benchmark/datasets/barometer_outdoor-stairs-gps) | 267 s | Outdoor stairs, up and down twice; GPS at 1 Hz |
 
-## mobili_2: elevator
+## barometer_elevator-17f: elevator
 
-![mobili_2 height](images/barometer/mobili_2_height.png)
+![barometer_elevator-17f height](images/barometer/barometer_elevator-17f.png)
 
 | Segment | Time (s) | Height / change | Rate |
 |---|---:|---:|---:|
@@ -31,9 +44,9 @@ Can the barometer in the long IMU records (type `04`, [binary record format](htt
 | elevator ↓ | 105–136 | −64.5 m | 2.1 m/s |
 | G stop | 138–146 | −0.12 m | |
 
-## mobili_3: stairs and elevator
+## barometer_stairs-elevator-17f: stairs and elevator
 
-![mobili_3 height](images/barometer/mobili_3_height.png)
+![barometer_stairs-elevator-17f height](images/barometer/barometer_stairs-elevator-17f.png)
 
 | Segment | Time (s) | Height / change | Rate |
 |---|---:|---:|---:|
@@ -49,9 +62,9 @@ Can the barometer in the long IMU records (type `04`, [binary record format](htt
 
 The walk starts 1.0 m above the ground-floor elevator level: the stairs start from a different spot than the elevator lobby.
 
-## mobili_4: outdoor stairs with GPS
+## barometer_outdoor-stairs-gps: outdoor stairs with GPS
 
-![mobili_4 height](images/barometer/mobili_4_height.png)
+![barometer_outdoor-stairs-gps height](images/barometer/barometer_outdoor-stairs-gps.png)
 
 GPS altitude is shifted to match the barometer at the first fix; colour is the satellite count (13–19, float solutions by `GpsCovariance`). Repeated positions (half of the 2 Hz GPS records) are dropped, leaving 268 fixes.
 
@@ -69,12 +82,12 @@ GPS error does not improve with more satellites: the median |GPS − barometer| 
 
 | Property | Measured | From |
 |---|---|---|
-| Noise at a stop (50 Hz, per sample) | std 0.07–0.16 m | all stops |
-| Repeatability, same floor | 17F: 65.55 / 65.53 / 65.52 m; G: ±0.12 m | `mobili_2`, `mobili_3` |
-| Repeatability across records and transport | 17F above G: 65.5 m in both records; G after the elevator and after the stairs: within 0.08 m | `mobili_2`, `mobili_3` |
-| Loop closure | G → G: 0.24 m over 80 s and 130 m by elevator; 0.08 m over 280 s, 65 m up by elevator and 66 m down by stairs | `mobili_2`, `mobili_3` |
-| Loop closure outdoors | −0.41 m after 267 s (GPS: +13.1 m) | `mobili_4` |
-| Repeated outdoor climb | 12.56 vs 12.32 m | `mobili_4` |
+| Noise at a stop (50 Hz, per sample) | std 0.07–0.16 m (0.8–1.8 Pa); datasheet 0.5 Pa RMS plus 1 Pa quantization, the rest is movement during the stop | all stops |
+| Repeatability, same floor | 17F: 65.55 / 65.53 / 65.52 m; G: ±0.12 m (datasheet relative accuracy ±0.5 m) | `barometer_elevator-17f`, `barometer_stairs-elevator-17f` |
+| Repeatability across records and transport | 17F above G: 65.5 m in both records; G after the elevator and after the stairs: within 0.08 m | `barometer_elevator-17f`, `barometer_stairs-elevator-17f` |
+| Loop closure | G → G: 0.24 m over 80 s and 130 m by elevator; 0.08 m over 280 s, 65 m up by elevator and 66 m down by stairs | `barometer_elevator-17f`, `barometer_stairs-elevator-17f` |
+| Loop closure outdoors | −0.41 m after 267 s (GPS: +13.1 m) | `barometer_outdoor-stairs-gps` |
+| Repeated outdoor climb | 12.56 vs 12.32 m | `barometer_outdoor-stairs-gps` |
 | Floor spacing | 65.5 m / 16 floors = 4.1 m; 25.5 m / 6 floors = 4.25 m | |
 | Vertical speed | elevator 2.1–2.2 m/s, indoor stairs 0.29 m/s, outdoor stairs 0.17–0.25 m/s | |
 

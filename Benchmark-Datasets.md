@@ -60,6 +60,16 @@ The script checks every dataset against its ground truth:
 | `lens` `134400`, `135008` | shorter than the 3 kept (124 s, 113 s) |
 | unilidar `*_no_light`, `*_weak_light` (6 sessions) | only strong light and daylight are kept |
 
+## Barometer records
+
+Binary records ([format](https://github.com/MapMindAI/TwoWheelINS/blob/main/doc/binary_record_format.md)) with long IMU samples (50 Hz IMU, magnetometer, temperature, pressure) walked over known floors, as `benchmark/datasets/<name>/record.bin`. They have no ground-truth poses, so `run_datasets.sh` skips them; [Barometer height check](Barometer-Height-Check) analyses them.
+
+| Dataset | Length | Collection | GPS fixes |
+|---|---:|---|---:|
+| [`barometer_elevator-17f`](https://github.com/MapMindAI/TwoWheelINS/tree/main/benchmark/datasets/barometer_elevator-17f) | 146 s | elevator 17F → G → 17F → G | – |
+| [`barometer_stairs-elevator-17f`](https://github.com/MapMindAI/TwoWheelINS/tree/main/benchmark/datasets/barometer_stairs-elevator-17f) | 423 s | stairs G → 7F, elevator 7F → G → 17F, stairs 17F → G | – |
+| [`barometer_outdoor-stairs-gps`](https://github.com/MapMindAI/TwoWheelINS/tree/main/benchmark/datasets/barometer_outdoor-stairs-gps) | 267 s | outdoor stairs, up and down twice | 268 (1 Hz) |
+
 ## Maps
 
 One image per group of datasets (the name up to the first underscore), with one panel per dataset
