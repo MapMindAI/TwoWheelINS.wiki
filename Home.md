@@ -17,3 +17,8 @@ repo `README.md`.
   maps.
 - [ESP32-S3 feasibility](ESP32-S3-Feasibility): whether each filter runs in real time on an
   ESP32-S3, and what the C11 port needs.
+
+## Sensors
+
+- [Barometer height check](Barometer-Height-Check): height from pressure on elevator and stair
+  walks over known floors, and against GPS altitude outdoors.
