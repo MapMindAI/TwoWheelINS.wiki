@@ -13,4 +13,5 @@
 - [ESP32-S3 feasibility](ESP32-S3-Feasibility)
 
 **Sensors**
-- [Barometer height check](Barometer-Height-Check)
+- [Barometer height check: pedestrian](Barometer-Height-Check-Pedestrian)
+- [Barometer height check: car](Barometer-Height-Check-Car)

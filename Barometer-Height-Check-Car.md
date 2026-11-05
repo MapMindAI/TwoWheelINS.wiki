@@ -1,0 +1,70 @@
+# Barometer height check: car
+
+How does driving affect the [WT901BC](https://wit-motion.yuque.com/wumwnr/docs/ge9s4f) barometer that passed the [pedestrian check](Barometer-Height-Check-Pedestrian)? Six drives compare the recorder outside and inside a car, window open and closed, and test whether it sees two underground passes.
+
+**Result:** speed biases the height up by several metres: about +7.5 m at 60 km/h outside the car, about half that inside. Closing the window does not remove it. At low speed the barometer reads real height changes: both underground passes read −4 m.
+
+## Method
+
+- Height from pressure as on the [pedestrian page](Barometer-Height-Check-Pedestrian#method) (hypsometric equation, `pressure_to_relative_height` in `tools/barometer_height.py`), 1 s mean, relative to the first second of each record.
+- Runs on the same route are compared by location: each run's GPS track (interpolated to 5 Hz) is projected onto a reference run's route, moving forward only so that out-and-back routes stay apart, and height and GPS speed are averaged in 10 m bins along it.
+- Collection notes (outside or inside, window, target speed) come from the person who drove.
+
+| Record | Length | Route | Collection |
+|---|---:|---|---|
+| `mobili_1` | 130 s | 890 m loop | Outside the car, ~30 km/h |
+| `mobili_2` | 105 s | same loop | Outside the car, ~60 km/h |
+| `mobili_3` | 89 s | same loop | Inside, window open, ~60 km/h |
+| `mobili_4` | 309 s | 1.9 km, two underground passes | Inside, window closed |
+| `mobili_5` | 370 s | 4.2 km out and back | Inside, window closed |
+| `mobili_6` | 285 s | same as 5 (starts 150 m apart) | Inside, window open |
+
+The records are local captures, not in `benchmark/datasets/`.
+
+## Runs 1–3: outside vs. inside the car
+
+![car runs 1-3](images/barometer/car_runs_1_2_3.png)
+
+Top: height vs. distance along run 1's route; middle: GPS speed; bottom: height minus run 1, and that difference against the difference in v².
+
+| Run | Height − run 1, median | max | vs. Δv², correlation |
+|---|---:|---:|---:|
+| 2: outside, ~60 km/h | 3.7 m | 7.6 m | 0.92 |
+| 3: inside, window open, ~60 km/h | 0.9 m | 3.5 m | 0.86 |
+
+- **All three agree where they are slow** (start, end, the 400 m corner) and separate where one is faster.
+- **The bias follows speed.** Moving air lowers the measured pressure, so height reads high. Full dynamic pressure would add v²/2g = 14 m at 60 km/h; outside the car the reading gets roughly 40 % of that, inside with the window open roughly a quarter.
+- Run 1's 3 m hump follows its own speed profile, so it is partly bias too: the loop is flatter than any of the three curves.
+
+## Runs 5 vs. 6: window closed vs. open
+
+![car runs 5 and 6](images/barometer/car_runs_5_6.png)
+
+Run 5 is shifted by the median difference over the common route (0.1 m), since the two runs start 150 m apart.
+
+- **The ~20 m humps are real**: they appear at mirrored positions on the way out (1300 m) and back (3000 m) in both runs, at constant speed.
+- **Where speeds match (500–1000 m) the runs agree within 1 m**; elsewhere the difference follows the speed difference (correlation 0.87). On the return, run 5 (window closed, ~80 km/h) reads up to 4 m above run 6 (window open, ~55 km/h).
+- **Closing the window does not remove the bias.** A joint fit of a per-bin terrain height plus `k · v²` per run gives k = 1.07 m per 100 m²/s² closed (3.0 m at 60 km/h) and 1.58 open (4.4 m at 60 km/h), residual 0.40 m RMS. The same fit on runs 1–3 gives 0.98 and 2.10 for runs 1 and 2, which share a condition, so treat k as accurate to about a factor of two.
+
+## Run 4: underground passes
+
+![car run 4](images/barometer/car_run_4.png)
+
+Grey bands are GPS outages (no fixes for more than 5 s), where the car is underground.
+
+| Pass | Time | Height, median | min | 10 s before |
+|---|---:|---:|---:|---:|
+| 1 | 79–130 s | −3.80 m | −4.44 m | −0.24 m |
+| 2 | 250–295 s | −4.07 m | −4.79 m | −1.63 m |
+
+- **Both passes read about 4 m down** and return to about 0 m in between; the second starts lower because the ramp begins before GPS drops out.
+- GPS altitude swings over ±20 m on the same drive and cannot show the change.
+- The record ends at −1.2 m, 70 m from where it started.
+
+## Conclusions
+
+- **At low speed the barometer gives reliable relative height in a car**, enough to tell an underground level from the street.
+- **Above about 40 km/h a fusion must handle the speed bias**: model it as `k · v²` with `k` estimated online (it depends on mounting and window), or inflate the barometer noise with speed.
+- Absolute pressure across runs is not compared: weather and start location differ, so each run is relative to its own start.
+
+Figures: a script in the analysis session (not in the repo) reads the records with `tools/barometer_height.py`.

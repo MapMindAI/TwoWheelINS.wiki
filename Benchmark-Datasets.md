@@ -62,7 +62,7 @@ The script checks every dataset against its ground truth:
 
 ## Barometer records
 
-Binary records ([format](https://github.com/MapMindAI/TwoWheelINS/blob/main/doc/binary_record_format.md)) with long IMU samples (50 Hz IMU, magnetometer, temperature, pressure) walked over known floors, as `benchmark/datasets/<name>/record.bin`. They have no ground-truth poses, so `run_datasets.sh` skips them; [Barometer height check](Barometer-Height-Check) analyses them.
+Binary records ([format](https://github.com/MapMindAI/TwoWheelINS/blob/main/doc/binary_record_format.md)) with long IMU samples (50 Hz IMU, magnetometer, temperature, pressure) walked over known floors, as `benchmark/datasets/<name>/record.bin`. They have no ground-truth poses, so `run_datasets.sh` skips them; [Barometer height check: pedestrian](Barometer-Height-Check-Pedestrian) analyses them.
 
 | Dataset | Length | Collection | GPS fixes |
 |---|---:|---|---:|

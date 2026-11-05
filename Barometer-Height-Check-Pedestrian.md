@@ -1,6 +1,6 @@
-# Barometer height check
+# Barometer height check: pedestrian
 
-Can the barometer of the [WT901BC](https://wit-motion.yuque.com/wumwnr/docs/ge9s4f) IMU in the long IMU records (type `04`, [binary record format](https://github.com/MapMindAI/TwoWheelINS/blob/main/doc/binary_record_format.md)) measure height changes? Three walks over known floors ([benchmark datasets](Benchmark-Datasets#barometer-records) `benchmark/datasets/<name>/record.bin`) answer this: two indoors (elevator and stairs in a 17-floor building) and one outdoors (stairs, with GPS).
+Can the barometer of the [WT901BC](https://wit-motion.yuque.com/wumwnr/docs/ge9s4f) IMU in the long IMU records (type `04`, [binary record format](https://github.com/MapMindAI/TwoWheelINS/blob/main/doc/binary_record_format.md)) measure height changes? Three walks over known floors ([benchmark datasets](Benchmark-Datasets#barometer-records) `benchmark/datasets/<name>/record.bin`) answer this: two indoors (elevator and stairs in a 17-floor building) and one outdoors (stairs, with GPS). Drives in a car are in [Barometer height check: car](Barometer-Height-Check-Car).
 
 **Result:** yes. The same floor reads the same height to within ±0.15 m across visits and records, a full trip from the ground floor to 17F and back closes to within 0.25 m, and outdoors the barometer closes the loop to within 0.4 m while GPS altitude drifts 12.5 m.
 
@@ -123,6 +123,6 @@ The stairs have four flat landings (L1–L4) between the ground (G) and the top.
 
 - Absolute heights are not checked: no surveyed floor heights. The scale depends on the air temperature in the equation; the sensor temperature (28–31 °C) stands in for it, and a 3 K error scales heights by 1 %.
 - Weather changes pressure by about 1 hPa (≈ 8 m) over hours; these walks last at most 7 minutes. Outdoors, the reading still drifted −0.16 m/min (see [Local accuracy](#local-accuracy-flat-stages)), so a fusion should estimate a slowly varying barometer height bias, e.g. against GPS altitude over a long window.
-- No test yet in wind, in vehicles, or with the recorder in a pocket, where air flow and enclosure pressure can bias the reading.
+- No test yet in wind or with the recorder in a pocket. In a car, air flow biases the reading by several metres at 60 km/h: see [Barometer height check: car](Barometer-Height-Check-Car).
 
 Figures: `tools/barometer_height.py` reads the records; the annotated figures above are drawn from the same height with the phases marked by hand.

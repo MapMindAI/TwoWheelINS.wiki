@@ -20,5 +20,7 @@ repo `README.md`.
 
 ## Sensors
 
-- [Barometer height check](Barometer-Height-Check): height from pressure on elevator and stair
-  walks over known floors, and against GPS altitude outdoors.
+- [Barometer height check: pedestrian](Barometer-Height-Check-Pedestrian): height from pressure on
+  elevator and stair walks over known floors, and against GPS altitude outdoors.
+- [Barometer height check: car](Barometer-Height-Check-Car): speed bias outside and inside a car,
+  window open or closed, and two underground passes.
