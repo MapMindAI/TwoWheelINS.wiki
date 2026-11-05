@@ -64,14 +64,30 @@ Grey bands are GPS outages (no fixes for more than 5 s), where the car is underg
 
 ## Why speed raises the height
 
-Air flow changes the pressure the sensor reads by `Cp · q`, with dynamic pressure `q = ½ρv²` (163 Pa ≈ 14 m at 60 km/h) and a pressure coefficient `Cp` set by where the sensor sits in the flow:
+Air flow changes the pressure the sensor reads by `Cp · q`, with dynamic pressure `q = ½ρv²` (160 Pa at 60 km/h and 33 °C) and a pressure coefficient `Cp` set by where the sensor sits in the flow:
 
 | Sensor exposure | Pressure read | Height read |
 |---|---|---|
 | Port facing into the wind (pitot) | static + q, higher | lower |
 | Air flowing past the port: roof, sides, wake of a car or body | static + Cp·q, Cp < 0 | higher |
 
-- **Outside the car** the recorder sits where the flow speeds up around the car body, so pressure is below ambient. The measured bias (7.5 m outside and 3.5 m inside with the window open, at 60 km/h) means Cp ≈ −0.2 to −0.4, typical for flow along a car body. Aircraft call this static-source position error and calibrate it out.
+**From pressure to height.** With scale height `H = R·T/g` (8960 m at 33 °C) and `p0 = ρ·R·T`, a small change `Δp` moves the computed height by
+
+```
+Δh = H·ln(p0 / (p0 + Δp)) ≈ −H·Δp/p0 = −Δp/(ρg) = −Cp · v²/(2g)
+```
+
+The bias is linear in v² and independent of air density: the log adds `H·(Δp/p0)²/2` ≈ 1 cm at 60 km/h, and compressibility (Mach 0.05) 0.06 %. Full dynamic pressure (Cp = −1) gives 14.2 m at 60 km/h, i.e. 5.10 m per 100 m²/s², so a fitted `k` converts to `Cp = −k / 5.10`:
+
+| Run | Condition | k (m per 100 m²/s²) | Cp |
+|---:|---|---:|---:|
+| 1 | outside, ~30 km/h | 0.98 | −0.19 |
+| 2 | outside, ~60 km/h | 2.10 | −0.41 |
+| 3 | inside, window open | 1.42 | −0.28 |
+| 6 | inside, window open | 1.58 | −0.31 |
+| 5 | inside, window closed | 1.07 | −0.21 |
+
+- **Outside the car** the recorder sits where the flow speeds up around the car body, so pressure is below ambient. The fitted Cp of −0.2 to −0.4 is typical for flow along a car body; runs 1 and 2 share a condition but differ by 2×, so the values are rough. Aircraft call this static-source position error and calibrate it out.
 - **Inside the car** cabin pressure settles between its openings. An open side window sits in a low-pressure zone and pulls air out of the cabin, which is why smoke leaves through it. With windows closed the cabin vents through extractor vents near the back, also in low pressure, while the ventilation inlet at the base of the windshield sees high pressure; the balance depends on the car and the fan. Run 5 shows it still ends up below ambient.
 - **Evidence without surveyed heights:** the difference between runs follows the difference in v² (correlation 0.86–0.92), runs agree where their speeds match, and the 20 m humps on runs 5/6 appear in both directions at constant speed.
 - **Cleaner test, not yet done:** on a flat straight road, accelerate from 0 to 60 km/h, hold, then stop. A speed bias makes the height jump several metres within 1–2 s of each speed change and return at the stop, faster than any terrain change. Driving both directions cancels wind.
