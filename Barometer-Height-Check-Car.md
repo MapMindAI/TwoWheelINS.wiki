@@ -25,7 +25,7 @@ The records are local captures, not in `benchmark/datasets/`.
 
 ![car runs 1-3](images/barometer/car_runs_1_2_3.png)
 
-Top: height vs. distance along run 1's route, pressure solid and GPS altitude dashed (shifted to match the pressure height at the first fix); middle: GPS speed; bottom: height minus run 1, and that difference against the difference in v².
+Top: height vs. distance along run 1's route, pressure solid (left axis) and GPS altitude dashed (right axis, larger range; both zero at the first fix); middle: GPS speed; bottom: height minus run 1, and that difference against the difference in v².
 
 | Run | Height − run 1, median | max | vs. Δv², correlation |
 |---|---:|---:|---:|
@@ -41,7 +41,7 @@ Top: height vs. distance along run 1's route, pressure solid and GPS altitude da
 
 ![car runs 5 and 6](images/barometer/car_runs_5_6.png)
 
-Run 5 is shifted by the median difference over the common route (0.1 m), since the two runs start 150 m apart. Dashed: GPS altitude, shifted like run 1–3.
+Run 5 is shifted by the median difference over the common route (0.1 m), since the two runs start 150 m apart. Dashed: GPS altitude on the right axis, as for runs 1–3.
 
 - **The ~20 m humps are real**: they appear at mirrored positions on the way out (1300 m) and back (3000 m) in both runs, at constant speed. GPS altitude shows them too, but at 10–43 m and with the two runs up to 40 m apart (GPS − pressure std 8.6 m for both).
 - **Where speeds match (500–1000 m) the runs agree within 1 m**; elsewhere the difference follows the speed difference (correlation 0.87). On the return, run 5 (window closed, ~80 km/h) reads up to 4 m above run 6 (window open, ~55 km/h).
@@ -51,7 +51,7 @@ Run 5 is shifted by the median difference over the common route (0.1 m), since t
 
 ![car run 4](images/barometer/car_run_4.png)
 
-Grey bands are GPS outages (no fixes for more than 5 s), where the car is underground.
+Grey bands are GPS outages (no fixes for more than 5 s), where the car is underground. GPS altitude (grey dots) is on the right axis.
 
 | Pass | Time | Height, median | min | 10 s before |
 |---|---:|---:|---:|---:|
