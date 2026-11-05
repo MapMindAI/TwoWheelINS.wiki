@@ -61,6 +61,20 @@ Grey bands are GPS outages (no fixes for more than 5 s), where the car is underg
 - GPS altitude swings over ±20 m on the same drive and cannot show the change.
 - The record ends at −1.2 m, 70 m from where it started.
 
+## Why speed raises the height
+
+Air flow changes the pressure the sensor reads by `Cp · q`, with dynamic pressure `q = ½ρv²` (163 Pa ≈ 14 m at 60 km/h) and a pressure coefficient `Cp` set by where the sensor sits in the flow:
+
+| Sensor exposure | Pressure read | Height read |
+|---|---|---|
+| Port facing into the wind (pitot) | static + q, higher | lower |
+| Air flowing past the port: roof, sides, wake of a car or body | static + Cp·q, Cp < 0 | higher |
+
+- **Outside the car** the recorder sits where the flow speeds up around the car body, so pressure is below ambient. The measured bias (7.5 m outside and 3.5 m inside with the window open, at 60 km/h) means Cp ≈ −0.2 to −0.4, typical for flow along a car body. Aircraft call this static-source position error and calibrate it out.
+- **Inside the car** cabin pressure settles between its openings. An open side window sits in a low-pressure zone and pulls air out of the cabin, which is why smoke leaves through it. With windows closed the cabin vents through extractor vents near the back, also in low pressure, while the ventilation inlet at the base of the windshield sees high pressure; the balance depends on the car and the fan. Run 5 shows it still ends up below ambient.
+- **Evidence without surveyed heights:** the difference between runs follows the difference in v² (correlation 0.86–0.92), runs agree where their speeds match, and the 20 m humps on runs 5/6 appear in both directions at constant speed.
+- **Cleaner test, not yet done:** on a flat straight road, accelerate from 0 to 60 km/h, hold, then stop. A speed bias makes the height jump several metres within 1–2 s of each speed change and return at the stop, faster than any terrain change. Driving both directions cancels wind.
+
 ## Conclusions
 
 - **At low speed the barometer gives reliable relative height in a car**, enough to tell an underground level from the street.
