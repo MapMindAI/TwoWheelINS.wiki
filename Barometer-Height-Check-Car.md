@@ -25,7 +25,7 @@ The records are local captures, not in `benchmark/datasets/`.
 
 ![car runs 1-3](images/barometer/car_runs_1_2_3.png)
 
-Top: height vs. distance along run 1's route; middle: GPS speed; bottom: height minus run 1, and that difference against the difference in v².
+Top: height vs. distance along run 1's route, pressure solid and GPS altitude dashed (shifted to match the pressure height at the first fix); middle: GPS speed; bottom: height minus run 1, and that difference against the difference in v².
 
 | Run | Height − run 1, median | max | vs. Δv², correlation |
 |---|---:|---:|---:|
@@ -35,14 +35,15 @@ Top: height vs. distance along run 1's route; middle: GPS speed; bottom: height 
 - **All three agree where they are slow** (start, end, the 400 m corner) and separate where one is faster.
 - **The bias follows speed.** Moving air lowers the measured pressure, so height reads high. Full dynamic pressure would add v²/2g = 14 m at 60 km/h; outside the car the reading gets roughly 40 % of that, inside with the window open roughly a quarter.
 - Run 1's 3 m hump follows its own speed profile, so it is partly bias too: the loop is flatter than any of the three curves.
+- **GPS altitude cannot tell which is right**: the three runs disagree with each other by up to 40 m on the same loop (GPS − pressure std 5.7, 9.0 and 15.0 m for runs 1, 2 and 3).
 
 ## Runs 5 vs. 6: window closed vs. open
 
 ![car runs 5 and 6](images/barometer/car_runs_5_6.png)
 
-Run 5 is shifted by the median difference over the common route (0.1 m), since the two runs start 150 m apart.
+Run 5 is shifted by the median difference over the common route (0.1 m), since the two runs start 150 m apart. Dashed: GPS altitude, shifted like run 1–3.
 
-- **The ~20 m humps are real**: they appear at mirrored positions on the way out (1300 m) and back (3000 m) in both runs, at constant speed.
+- **The ~20 m humps are real**: they appear at mirrored positions on the way out (1300 m) and back (3000 m) in both runs, at constant speed. GPS altitude shows them too, but at 10–43 m and with the two runs up to 30 m apart (GPS − pressure std 8.6 m for both).
 - **Where speeds match (500–1000 m) the runs agree within 1 m**; elsewhere the difference follows the speed difference (correlation 0.87). On the return, run 5 (window closed, ~80 km/h) reads up to 4 m above run 6 (window open, ~55 km/h).
 - **Closing the window does not remove the bias.** A joint fit of a per-bin terrain height plus `k · v²` per run gives k = 1.07 m per 100 m²/s² closed (3.0 m at 60 km/h) and 1.58 open (4.4 m at 60 km/h), residual 0.40 m RMS. The same fit on runs 1–3 gives 0.98 and 2.10 for runs 1 and 2, which share a condition, so treat k as accurate to about a factor of two.
 
