@@ -23,7 +23,7 @@ The records are local captures, not in `benchmark/datasets/`.
 
 ## Runs 1–3: outside vs. inside the car
 
-![car runs 1-3](images/barometer/car_runs_1_2_3.png)
+![car runs 1-3](images/barometer/car_runs_1_2_3_gps_axis.png)
 
 Top: height vs. distance along run 1's route, pressure solid (left axis) and GPS altitude dashed (right axis, larger range; both zero at the first fix); middle: GPS speed; bottom: height minus run 1, and that difference against the difference in v².
 
@@ -39,7 +39,7 @@ Top: height vs. distance along run 1's route, pressure solid (left axis) and GPS
 
 ## Runs 5 vs. 6: window closed vs. open
 
-![car runs 5 and 6](images/barometer/car_runs_5_6.png)
+![car runs 5 and 6](images/barometer/car_runs_5_6_gps_axis.png)
 
 Run 5 is shifted by the median difference over the common route (0.1 m), since the two runs start 150 m apart. Dashed: GPS altitude on the right axis, as for runs 1–3.
 
@@ -49,7 +49,7 @@ Run 5 is shifted by the median difference over the common route (0.1 m), since t
 
 ## Run 4: underground passes
 
-![car run 4](images/barometer/car_run_4.png)
+![car run 4](images/barometer/car_run_4_gps_axis.png)
 
 Grey bands are GPS outages (no fixes for more than 5 s), where the car is underground. GPS altitude (grey dots) is on the right axis.
 
