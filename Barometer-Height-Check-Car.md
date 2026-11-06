@@ -92,10 +92,33 @@ The bias is linear in v² and independent of air density: the log adds `H·(Δp/
 - **Evidence without surveyed heights:** the difference between runs follows the difference in v² (correlation 0.86–0.92), runs agree where their speeds match, and the 20 m humps on runs 5/6 appear in both directions at constant speed.
 - **Cleaner test, not yet done:** on a flat straight road, accelerate from 0 to 60 km/h, hold, then stop. A speed bias makes the height jump several metres within 1–2 s of each speed change and return at the stop, faster than any terrain change. Driving both directions cancels wind.
 
+## Speed compensation
+
+Subtracting the bias, `h_comp = h − k·v²` with GPS speed `v` and `k = −Cp/(2g)`, should make runs on the same route agree. Spread is each run's RMS deviation from the per-bin mean of the runs (max: largest gap between two runs); runs 5/6 keep the median-offset alignment.
+
+![car speed compensation](images/barometer/car_speed_compensation.png)
+
+| Compensation | Runs 1–3 rms / max | Runs 5–6 rms / max |
+|---|---:|---:|
+| None | 1.90 / 7.6 m | 0.97 / 4.8 m |
+| Cp = −0.3, not fitted | 1.00 / 4.1 m | 0.54 / 3.0 m |
+| One k fitted on all five runs (Cp −0.30) | 1.01 / 4.1 m | 0.54 / 3.0 m |
+| k fitted on the other route only | 1.19 / 4.7 m | 1.10 / 5.8 m |
+| One k per condition, fitted on all runs | 0.52 / 2.8 m | 0.41 / 2.7 m |
+
+- **One k halves the spread on both routes**, and Cp = −0.3 without fitting does as well as the fitted value.
+- **k does not transfer between conditions.** The loop is mostly outside the car (Cp −0.50 fitted on it alone), the out-and-back inside (Cp −0.23); each route's k overcorrects or undercorrects the other.
+- **One k per condition leaves 0.4–0.5 m RMS**: Cp −0.48 outside, −0.33 window open, −0.22 window closed. It is fitted on the same runs it is scored on (three values for five runs).
+- **Corrected terrain**: the out-and-back humps are 15–16 m, not 20 m; both runs start about 3 m lower because they were already at 45–50 km/h in their first second. The loop is flat within about ±1.5 m. Run 2 keeps a 2.7 m hump near 500 m that `k·v²` does not explain.
+
+![car run 4 speed compensation](images/barometer/car_speed_compensation_run_4.png)
+
+Run 4 with the window-closed k: the street-level humps at 30–50 km/h drop from +3.5 m to +1.5 m. Underground there is no GPS speed, so the −4 m passes stay uncompensated; the car is slow there.
+
 ## Conclusions
 
 - **At low speed the barometer gives reliable relative height in a car**, enough to tell an underground level from the street.
-- **Above about 40 km/h a fusion must handle the speed bias**: model it as `k · v²` with `k` estimated online (it depends on mounting and window), or inflate the barometer noise with speed.
+- **Above about 40 km/h a fusion must handle the speed bias**: model it as `k · v²`, start from Cp ≈ −0.3 (k ≈ 1.5 m per 100 m²/s²) and estimate `k` online, since it depends on mounting and window; or inflate the barometer noise with speed.
 - Absolute pressure across runs is not compared: weather and start location differ, so each run is relative to its own start.
 
 Figures: a script in the analysis session (not in the repo) reads the records with `tools/barometer_height.py`.
